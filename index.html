@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickup Line | English + Tamil</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-meme {
+            position: fixed;
+            opacity: 0.6;
+            z-index: 0;
+            max-width: 120px;
+            max-height: 120px;
+            filter: brightness(1.2) contrast(1.1) saturate(1.3);
+            pointer-events: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .bg-meme1 { top: 8%; left: 3%; animation: floatBounce 20s ease-in-out infinite; }
+        .bg-meme2 { top: 12%; right: 6%; animation: floatBounce 23s ease-in-out infinite reverse; }
+        .bg-meme3 { bottom: 8%; left: 4%; animation: floatBounce 26s ease-in-out infinite; }
+        .bg-meme4 { bottom: 6%; right: 3%; animation: floatBounce 22s ease-in-out infinite reverse; }
+        .bg-meme5 { top: 45%; left: 8%; animation: floatBounce 28s ease-in-out infinite; }
+        .bg-meme6 { top: 40%; right: 4%; animation: floatBounce 25s ease-in-out infinite reverse; }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 30px;
+            padding: 40px;
+            width: 85%;
+            max-width: 900px;
+            margin: 20px auto;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .container-meme {
+            position: absolute;
+            opacity: 0.7;
+            z-index: -1;
+            mix-blend-mode: soft-light;
+            max-width: 120px;
+            max-height: 120px;
+            filter: brightness(1.3) contrast(1.2) saturate(1.4);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .meme1 { top: 8%; left: 3%; animation: floatBounce 18s ease-in-out infinite; }
+        .meme2 { top: 8%; right: 4%; animation: floatBounce 21s ease-in-out infinite reverse; }
+        .meme3 { bottom: 8%; left: 8%; animation: floatBounce 24s ease-in-out infinite; }
+        .meme4 { bottom: 10%; right: 8%; animation: floatBounce 19s ease-in-out infinite reverse; }
+        .meme5 { top: 60%; left: 70%; transform: translate(-50%, -50%); animation: floatBounce 26s ease-in-out infinite; }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: titleGlow 3s ease-in-out infinite alternate, gradientShift 8s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            letter-spacing: -2px;
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+            position: relative;
+        }
+        
+        h1::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe);
+            background-size: 300% 300%;
+            animation: gradientShift 8s ease infinite;
+            z-index: -1;
+            border-radius: 20px;
+            opacity: 0.1;
+            filter: blur(20px);
+        }
+
+        @keyframes titleGlow {
+            from { 
+                text-shadow: 0 0 20px rgba(102, 126, 234, 0.4),
+                            0 0 40px rgba(118, 75, 162, 0.3),
+                            0 0 60px rgba(240, 147, 251, 0.2);
+            }
+            to { 
+                text-shadow: 0 0 30px rgba(245, 87, 108, 0.5),
+                            0 0 60px rgba(79, 172, 254, 0.4),
+                            0 0 90px rgba(102, 126, 234, 0.3);
+            }
+        }
+
+        @keyframes floatBounce {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: translate(8px, 12px) rotate(3deg) scale(1.05); 
+            }
+            50% { 
+                transform: translate(12px, 8px) rotate(-3deg) scale(1.1); 
+            }
+            75% { 
+                transform: translate(8px, 12px) rotate(3deg) scale(1.05); 
+            }
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 50px) rotate(5deg); }
+            50% { transform: translate(100px, 0) rotate(0deg); }
+            75% { transform: translate(50px, -50px) rotate(-5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .pickup-line {
+            font-size: 2rem;
+            margin: 40px 0;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Kalam', cursive;
+            color: #2d3748;
+            position: relative;
+            z-index: 2;
+            line-height: 1.6;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .pickup-line:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            z-index: 2;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 
+                0 8px 25px rgba(102, 126, 234, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 35px rgba(102, 126, 234, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        button.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            font-weight: 700;
+            box-shadow: 
+                0 10px 30px rgba(240, 147, 251, 0.4),
+                0 0 0 2px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            margin-top: 30px;
+            border: none;
+            box-shadow: 
+                0 12px 35px rgba(240, 147, 251, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+            z-index: 2;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .next-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .next-btn:hover::before {
+            left: 100%;
+        }
+
+        .next-btn:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 
+                0 20px 50px rgba(240, 147, 251, 0.5),
+                0 0 0 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(0.5deg); }
+            50% { transform: translateY(-15px) rotate(0deg); }
+            75% { transform: translateY(-8px) rotate(-0.5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .language-tag {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            z-index: 2;
+            color: white;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 5px 15px rgba(102, 126, 234, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        
+        .language-tag:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 
+                0 8px 25px rgba(102, 126, 234, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 { 
+                font-size: 2.5rem; 
+                letter-spacing: -1px;
+            }
+            .pickup-line { 
+                font-size: 1.4rem; 
+                padding: 20px;
+                min-height: 120px;
+            }
+            .container { 
+                width: 95%; 
+                padding: 25px; 
+                border-radius: 25px;
+            }
+            .container-meme, .bg-meme { 
+                max-width: 80px; 
+                max-height: 80px; 
+            }
+            .category-buttons {
+                gap: 15px;
+            }
+            button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            .next-btn {
+                padding: 15px 40px;
+                font-size: 1.1rem;
+            }
+            .language-tag {
+                font-size: 0.8rem;
+                padding: 6px 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { 
+                font-size: 2rem; 
+            }
+            .pickup-line { 
+                font-size: 1.2rem; 
+                padding: 15px;
+            }
+            .container { 
+                padding: 20px; 
+            }
+            .category-buttons {
+                gap: 10px;
+            }
+            button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .next-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="image_1.jpg" class="bg-meme bg-meme1" alt="Background Meme 1">
+    <img src="image_5.jpg" class="bg-meme bg-meme2" alt="Background Meme 2">
+    <img src="image_2.jpg" class="bg-meme bg-meme3" alt="Background Meme 3">
+    <img src="image_3.jpg" class="bg-meme bg-meme4" alt="Background Meme 4">
+    <img src="image_4.jpg" class="bg-meme bg-meme5" alt="Background Meme 5">
+    <img src="image_1.jpg" class="bg-meme bg-meme6" alt="Background Meme 6">
+    <img src="image_1.jpg" class="bg-meme bg-meme1" alt="Background Meme 1">
+    <img src="image_5.jpg" class="bg-meme bg-meme2" alt="Background Meme 2">
+    <img src="image_2.jpg" class="bg-meme bg-meme3" alt="Background Meme 3">
+    <img src="image_3.jpg" class="bg-meme bg-meme4" alt="Background Meme 4">
+    <div class="container floating">
+        <img src="image_1.jpg" class="container-meme meme1" alt="Meme 1">
+        <img src="image_5.jpg" class="container-meme meme2" alt="Meme 2">
+        <img src="image_2.jpg" class="container-meme meme3" alt="Meme 3">
+        <img src="image_4.jpg" class="container-meme meme5" alt="Meme 5">
+        <div class="language-tag" id="languageTag">Corporate</div>
+        <h1>PICKUP LINE</h1>
+        
+        <div class="category-buttons">
+            <button class="active" onclick="setCategory('corporate')">Corporate</button>
+            <button onclick="setCategory('english')">English</button>
+            <button onclick="setCategory('tamil')">Tamil</button>
+        </div>
+        
+        <div class="pickup-line" id="pickupLine">
+            Click a category to start!
+        </div>
+        
+        <button class="next-btn" onclick="nextLine()">Next Line ➡️</button>
+    </div>
+
+    <script>
+        // Pickup line databases
+        const pickupLines = {
+            english: [
+                "Are you a parking ticket? Because you've got FINE written all over you. 🚓",
+                "Is your name Google? Because you have everything I've been searching for. 🔍",
+                "Are you a bank loan? Because you have my interest. 💰",
+                "Do you have a Band-Aid? I just scraped my knee falling for you. 🩹",
+                "Are you a time traveler? Because I see you in my future. ⏳",
+                "Is your dad a baker? Because you're a cutie pie. 🥧",
+                "Do you believe in love at first sight, or should I walk by again? 👀",
+                "Are you a camera? Every time I look at you, I smile. 📸",
+                "Is your name Cinderella? Because your smile makes the clock stop. ⏰",
+                "Are you made of copper and tellurium? Because you're Cu-Te. 🧪",
+                "If you were a vegetable, you'd be a cute-cumber. 🥒",
+                "Are you a magician? Because whenever I look at you, everyone else disappears. 🎩",
+                "Is there an airport nearby or is that just my heart taking off? ✈️",
+                "Are you a campfire? Because you're hot and I want s'more. 🔥",
+                "Do you have a sunburn, or are you always this hot? ☀️",
+                "Are you a keyboard? Because you're just my type. ⌨️",
+                "Is your name Waldo? Because someone like you is hard to find. 🔍",
+                "Are you a 90-degree angle? Because you're looking right. 📐",
+                "If you were a fruit, you'd be a fine-apple. 🍍",
+                "Are you a cat? Because you've stolen my heart. 🐱",
+                "Is your name Ariel? Because we were meant to be. 🧜‍♀️",
+                "Are you a Netflix subscription? Because I could binge you all night. 📺",
+                "Are you a UFO? Because you just abducted my heart. 👽",
+                "Is your name Amazon? Because you make my heart Prime. 📦",
+                "Are you a haunted house? Because you've got me screaming inside. 👻",
+                "Are you a Starbucks cup? Because I'd like to venti size you. ☕",
+                "Is your name Snapchat? Because I can't stop looking at you. 👻",
+                "Are you a microwave? Because mmmmmm. 🍽️",
+                "Are you a Tesla? Because you're shockingly attractive. ⚡",
+                "Is your name Bitcoin? Because you're going up in value. 💹",
+                "Are you a ghost? Because you're boo-tiful. 👻",
+                "Are you a math problem? Because I can't solve you. ➕",
+                "Are you a light switch? Because you turn me on. 💡",
+                "Are you a pizza? Because I want a slice of you. 🍕",
+                "Are you a vampire? Because you've sucked me in. 🧛‍♂️",
+                "Are you a dictionary? Because you're defining perfect. 📖",
+                "Is your name Spotify? Because you're fire. 🎶",
+                "Are you a basketball? Because I want to dribble you. 🏀",
+                "Are you a phone charger? Because you give me energy. 🔌",
+                "Is your name Instagram? Because I'd double-tap that. ❤️",
+                "Are you a zombie? Because you're dead gorgeous. 🧟‍♀️",
+                "Is your name Twitter? Because I'm tweeting about you. 🐦",
+                "Are you a pillow? Because I want to sleep on you. 🛏️",
+                "Are you a calculator? Because you're adding value to my life. ➕",
+                "Is your name YouTube? Because I can't stop watching you. 📹",
+                "Are you a fridge? Because I can't keep my hands off you. 🥶",
+                "Are you a WiFi signal? Because I'm feeling a strong connection. 📶",
+                "Is your name Uber? Because you're taking me for a ride. 🚗",
+                "Are you a coffee? Because you're brewing something special. ☕",
+                "Are you a sunset? Because you're taking my breath away. 🌅",
+                "Is your name Spotify? Because you're playing my favorite song. 🎵",
+                "Are you a rainbow? Because you're making my day colorful. 🌈",
+                "Are you a book? Because I can't put you down. 📚",
+                "Is your name Netflix? Because I want to binge you. 📺",
+                "Are you a star? Because you're lighting up my night. ⭐",
+                "Are you a chocolate? Because you're melting my heart. 🍫",
+                "Is your name Google Maps? Because you're showing me the way to love. 🗺️",
+                "Are you a flower? Because you're blooming in my heart. 🌸",
+                "Are you a butterfly? Because you're making my stomach flutter. 🦋",
+                "Is your name Apple? Because you're the core of my heart. 🍏",
+                "Are you a diamond? Because you're precious and rare. 💎",
+                "Are you a rainbow? Because you're making my world colorful. 🌈",
+                "Is your name Spotify? Because you're the rhythm to my heart. 🎶",
+                "Are you a sunset? Because you're taking my breath away. 🌅",
+                "Are you a coffee? Because you're brewing something special. ☕",
+                "Is your name Uber? Because you're taking me for a ride. 🚗",
+                "Are you a WiFi signal? Because I'm feeling a strong connection. 📶",
+                "Are you a fridge? Because I can't keep my hands off you. 🥶",
+                "Is your name YouTube? Because I can't stop watching you. 📹",
+                "Are you a calculator? Because you're adding value to my life. ➕",
+                "Are you a pillow? Because I want to sleep on you. 🛏️",
+                "Is your name Twitter? Because I'm tweeting about you. 🐦",
+                "Are you a zombie? Because you're dead gorgeous. 🧟‍♀️",
+                "Is your name Instagram? Because I'd double-tap that. ❤️",
+                "Are you a phone charger? Because you give me energy. 🔌",
+                "Are you a basketball? Because I want to dribble you. 🏀",
+                "Is your name Spotify? Because you're fire. 🎶",
+                "Are you a dictionary? Because you're defining perfect. 📖",
+                "Are you a vampire? Because you've sucked me in. 🧛‍♂️",
+                "Are you a pizza? Because I want a slice of you. 🍕",
+                "Are you a light switch? Because you turn me on. 💡",
+                "Are you a math problem? Because I can't solve you. ➕",
+                "Are you a ghost? Because you're boo-tiful. 👻",
+                "Is your name Bitcoin? Because you're going up in value. 💹",
+                "Are you a Tesla? Because you're shockingly attractive. ⚡",
+                "Are you a microwave? Because mmmmmm. 🍽️",
+                "Is your name Snapchat? Because I can't stop looking at you. 👻",
+                "Are you a Starbucks cup? Because I'd like to venti size you. ☕",
+                "Are you a haunted house? Because you've got me screaming inside. 👻",
+                "Is your name Amazon? Because you make my heart Prime. 📦",
+                "Are you a UFO? Because you just abducted my heart. 👽",
+                "Is your name Netflix? Because I could binge you all night. 📺",
+                "Is your name Ariel? Because we were meant to be. 🧜‍♀️",
+                "Are you a cat? Because you've stolen my heart. 🐱",
+                "If you were a fruit, you'd be a fine-apple. 🍍",
+                "Are you a 90-degree angle? Because you're looking right. 📐",
+                "Is your name Waldo? Because someone like you is hard to find. 🔍",
+                "Are you a keyboard? Because you're just my type. ⌨️",
+                "Do you have a sunburn, or are you always this hot? ☀️",
+                "Are you a campfire? Because you're hot and I want s'more. 🔥",
+                "Is there an airport nearby or is that just my heart taking off? ✈️",
+                "Are you a magician? Because whenever I look at you, everyone else disappears. 🎩",
+                "If you were a vegetable, you'd be a cute-cumber. 🥒",
+                "Are you made of copper and tellurium? Because you're Cu-Te. 🧪",
+                "Is your name Cinderella? Because your smile makes the clock stop. ⏰",
+                "Are you a camera? Every time I look at you, I smile. 📸",
+                "Do you believe in love at first sight, or should I walk by again? 👀",
+                "Is your dad a baker? Because you're a cutie pie. 🥧",
+                "Are you a time traveler? Because I see you in my future. ⏳",
+                "Do you have a Band-Aid? I just scraped my knee falling for you. 🩹",
+                "Are you a bank loan? Because you have my interest. 💰",
+                "Is your name Google? Because you have everything I've been searching for. 🔍"
+            ],
+            tamil: [                
+                "உன் பெயர் என்ன? என் இதயத்தில் எழுதணும்! ✍️❤️",
+                "நீ சூரியனா? உன்னை பார்த்தால் கண்கள் கூசுது! ☀️😎",
+                "உன்னோட ஒரு காபி குடிக்கலாமா? ☕❤️",
+                "நீ என் கனவுல வந்தவள்! 💭🌙",
+                "உன் புன்னகைக்கு முன்னாடி ரோஜாவும் வாடும்! 🌹😊",
+                "நீ ராணி, நான் உன் அடிமை! 👑❤️",
+                "உன்னை பார்த்தால் மழை மறக்கிறேன்! 🌧️😲",
+                "உன் குரல் கேட்கும் போது இதயம் துள்ளுது! 🎶💓",
+                "உன் சேலை நிறம் வானவில்லை வெல்லுது! 🌈👗",
+                "நீ பூவா? மணம் வீசுது! 🌸🤤",
+                "நீ இல்லாத நாள் இருட்டா இருக்கு! 🌑😞",
+                "உன் பேர் சொன்னா இதயம் பாடுது! 🎤💓",
+                "உன்னை பார்த்த நாள் என் லக்கி டே! 🍀📅",
+                "உன் குரலே என் இனிய இசை! 🎧🎶",
+                "நீ தேன், நான் ஈ! 🍯🐝",
+                "என்னை உன் டைரியில் எழுது – நான் உன் ஸ்பெஷல் பேஜ்! 📖😉",
+                "உன் பெயரை என் WhatsApp ஸ்டேட்டஸில் போடலாமா? 📱💬",
+                "உன்னோட chemistry பார்ப்போமா? ⚗️💞",
+                "நீ சூப்பர் ஸ்டார், நான் உன் நம்பர் 1 ரசிகன்! 🌟🥇",
+                "உன்னோட Selfie எடுக்க முடியுமா? என் கேலரி காலியா இருக்கு! 📸🖼️",
+                "உன்னோடு பேசும்போது நேரம் பறக்குது! 🕊️⏱️",
+                "உன் சிரிப்பு என் நாளை பிரகாசமாக்குது! 😄✨",
+                "நீ டைம்மெஷின் மாதிரி – என்னை நல்ல நேரத்துக்கு அழைச்சுட்டே! ⏳⏩",
+                "எனக்கு GPS வேணும் – உன் இதயத்துக்கு வழி தெரியல! 🧭🤣",
+                "உன் அழகை பார்த்து என் ஃபோன் ஜெலசி ஆயிட்டு! 📱😤",
+                "உன்னோடு பேசினா என் பேட்டரி 100% ஆகுது! 🔋⚡",
+                "நீ என் கண்ணாடி? நீயே என் ரியலிட்டி! 👓😂",
+                "உன் அழகுக்கு முன்னாடி சூரியனும் வெட்கப்படுது! ☀️😳",
+                "நீ நிலவா? முழுநிலவு நாள்ல வந்துட்டே! 🌕🌚",
+                "உன் பேர் Google-ல கிடைக்காதே! 🔍❌",
+                "நீ My Favorite Notification! 📱💖",
+                "உன் பார்வைலயே Lost ஆயிட்டேன்! 👀😵",
+                "உன்னோடு Chat பண்ண Timepass இல்லை, Timewellspent! ⏳💬",
+                "நீ My Life-ன் Best Filter! 📸🌟",
+                "உன் பேர் என்ன? என் ஃபோன் Auto-Correct உன்னை ‘லவ்’னு சொல்லுது! 📱💖",
+                "உன் Profile Pic பார்த்தா தூக்கம் வரல! 🌙😍",
+                "நீ Online இருந்தா என் நாள் Bright ஆகுது! 💡📲",
+                "உன் Text வந்ததும் என் ஃபோன் Smile ஆயிட்டு! 😊📱",
+                "உன் DP மாறினாலும் அழகு மாறல! 🖼️✨",
+                "உன் ‘Typing…’ பார்த்தே Distracted ஆயிட்டேன்! ✍️🤯",
+                "நீ Reply அனுப்பினா என் Heart Emoji Jump ஆகுது! 💌❤️",
+                "உன்னோடு Text பண்ணினா Night Owl ஆக முடியும்! 🦉🌃",
+                "நீ ஒரு கனவா? ஏனெனில் நான் உன்னை எப்போதும் காண்கிறேன்.",
+                "உன் கண்கள் ஒரு வரைபடம் போல, என் இதயத்திற்கு வழி காட்டுகிறது.",
+                "உன் பெயர் அமுல் என்றால், நீ என் மனதில் வெண்ணெயாக மாறுகிறாய்.",
+                "நீ ஒரு பேருந்து நிறுத்தம் போல, நான் உன்னை தவிர்க்க விரும்பவில்லை.",
+                "உன் பெயர் அமேசான் என்றால், நீ என் இதயத்தில் பொருட்களை கொண்டு வருகிறாய்.",
+                "நீ ஒரு வைஃபை சிக்னல் போல, நான் உன்னுடன் ஒரு வலிமையான தொடர்பு உணர்கிறேன்.",
+                "நீ ஒரு ஏடிஎம் போல, நீ என் மனதில் ஒரு சிரிப்பு எடுக்கிறாய்."
+            ],
+            corporate: [
+                "Are you a missed deadline? Because I can't stop thinking about you. ⏰",
+                "Is your name Outlook? Because you've been in my calendar all day. 📅",
+                "Are you a Zoom call? Because I can't look away. 💻",
+                "Are you a coffee machine? Because you're the only reason I come to the office. ☕",
+                "Are you a spreadsheet? Because you've got my cells aligned. 📊",
+                "Are you a PowerPoint? Because you've got my full presentation. 📈",
+                "Are you a Slack notification? Because you've got me *always active*. 🔔",
+                "Are you a VPN? Because I feel a secure connection with you. 🔒",
+                "Are you a coffee break? Because I need you every 2 hours. 🕒",
+                "Are you a corporate retreat? Because you make me want to participate. 🏖️",
+                "Are you a performance review? Because you make me nervous but excited. 📋",
+                "Are you a Monday morning meeting? Because I didn't see you coming. 📅",
+                "Are you a work-from-home policy? Because you're flexible. 🏡",
+                "Are you a team-building exercise? Because you bring people together. 🤝",
+                "Are you a quarterly target? Because I want to hit on you. 🎯",
+                "Are you a LinkedIn notification? Because you've got my attention. 🔔",
+                "Are you a coffee stain? Because you're hard to remove from my mind. ☕",
+                "Are you a corporate jargon? Because I can't understand but I like you. 🗣️",
+                "Are you a desk plant? Because you make this place less depressing. 🌱",
+                "Are you a free lunch? Because you're the highlight of my day. 🍽️",
+                "Are you a keyboard? Because you're just my type. ⌨️",
+                "Are you a mouse? Because I can't work without you. 🖱️",
+                "Are you a monitor? Because I can't take my eyes off you. 🖥️",
+                "Are you a chair? Because I want to sit on you all day. 🪑",
+                "Are you a printer? Because you're always jammed in my mind. 🖨️",
+                "Are you a sticky note? Because you're always on my mind. 🗒️",
+                "Are you a coffee cup? Because I want to hold you all morning. ☕",
+                "Are you a desk? Because I want to put my laptop on you. 💻",
+                "Are you a water cooler? Because I want to gather around you. 💧",
+                "Are you a conference call? Because I don't want to hang up. 📞",
+                "Are you a corporate email? Because I keep checking for you. 📧",
+                "Are you a Wi-Fi? Because I feel a strong connection. 📶",
+                "Are you a spreadsheet? Because you've got my formulas right. 📊",
+                "Are you a PowerPoint slide? Because you're transitioning into my heart. 💖",
+                "Are you a coffee maker? Because you brew-tiful. ☕",
+                "Are you a meeting room? Because I want to book you. 🏢",
+                "Are you a corporate policy? Because I can't resist you. 📜",
+                "Are you a desk lamp? Because you light up my work. 💡",
+                "Are you a whiteboard? Because I want to write on you. 📝",
+                "Are you a coffee bean? Because you're grinding my gears. ☕",
+                "Are you a corporate event? Because I want to RSVP yes. 🎉",
+                "Are you a keyboard shortcut? Because you make my life easier. ⌨️",
+                "Are you a coffee shop? Because I want to spend all day in you. ☕",
+                "Are you a corporate ladder? Because I want to climb you. 🪜",
+                "Are you a coffee break? Because I need you right now. 🕒",
+                "Are you a desk organizer? Because you put my life in order. 🗂️",
+                "Are you a coffee cup sleeve? Because you keep me warm. ☕",
+                "Are you a corporate video? Because I can't skip you. 🎥",
+                "Are you a coffee filter? Because you're filtering into my heart. ☕",
+                "Are you a corporate gift? Because I want to unwrap you. 🎁",
+                "Are you a deadline? Because you make my heart race. ⏳",
+                "Are you a project plan? Because I want to execute you. 📋",
+                "Are you a brainstorming session? Because you spark my creativity. 💡",
+                "Are you a business proposal? Because I want to sign you. 📝",
+                "Are you a networking event? Because I want to connect with you. 🤝",
+                "Are you a budget? Because I want to allocate my time to you. 💰",
+                "Are you a team meeting? Because I want to collaborate with you. 🗣️",
+                "Are you a corporate strategy? Because I want to align with you. 📊",
+                "Are you a feedback session? Because I want to hear your thoughts. 🗨️",
+                "Are you a deadline extension? Because I want more time with you. ⏳",
+                "Are you a business card? Because I want to keep you close. 💳",
+                "Are you a conference badge? Because I want to wear you. 🎫",
+                "Are you a project deadline? Because I can't wait to meet you. ⏰",
+                "Are you a corporate ladder? Because I want to climb to the top with you. 🪜",
+                "Are you a team lunch? Because I want to share a meal with you. 🍽️",
+                "Are you a coffee break? Because I want to take a break with you. ☕",
+                "Are you a brainstorming session? Because you inspire me. 💡",
+                "Are you a corporate retreat? Because I want to escape with you. 🏖️",
+                "Are you a team-building exercise? Because I want to strengthen our bond. 🤝",
+                "Are you a performance review? Because I want to impress you. 📋",
+                "Are you a corporate email? Because I want to be in your inbox. 📧",
+                "Are you a project update? Because I want to keep you informed. 📈",
+                "Are you a business meeting? Because I want to discuss our future. 🗣️",
+                "Are you a networking opportunity? Because I want to connect with you. 🤝",
+                "Are you a corporate policy? Because I want to follow you. 📜",
+                "Are you a team project? Because I want to work together. 🛠️",
+                "Are you a deadline? Because I want to meet you. ⏳",
+                "Are you a business plan? Because I want to execute it with you. 📋",
+                "Are you a corporate event? Because I want to celebrate with you. 🎉",
+                "Are you a team goal? Because I want to achieve it with you. 🎯",
+                "Are you a project milestone? Because I want to celebrate our progress. 🏆",
+                "Are you a corporate strategy? Because I want to align with you. 📊",
+                "Are you a business opportunity? Because I want to seize you. 💼",
+                "Are you a team effort? Because I want to contribute to our success. 🤝",
+                "Are you a corporate ladder? Because I want to climb to new heights with you. 🪜",
+                "Are you a project deadline? Because I want to meet you. ⏰",
+                "Are you a brainstorming session? Because you spark my creativity. 💡",
+                "Are you a corporate retreat? Because I want to escape with you. 🏖️",
+                "Are you a team-building exercise? Because I want to strengthen our bond. 🤝",
+                "Are you a performance review? Because I want to impress you. 📋",
+                "Are you a corporate email? Because I want to be in your inbox. 📧",
+                "Are you a project update? Because I want to keep you informed. 📈",
+                "Are you a business meeting? Because I want to discuss our future. 🗣️",
+                "Are you a networking opportunity? Because I want to connect with you. 🤝",
+                "Are you a corporate policy? Because I want to follow you. 📜",
+                "Are you a team project? Because I want to work together. 🛠️",
+                "Are you a deadline? Because I want to meet you. ⏳",
+                "Are you a business plan? Because I want to execute it with you. 📋",
+                "Are you a corporate event? Because I want to celebrate with you. 🎉",
+                "Are you a team goal? Because I want to achieve it with you. 🎯",
+                "Are you a project milestone? Because I want to celebrate our progress. 🏆",
+                "Are you a corporate strategy? Because I want to align with you. 📊",
+                "Are you a business opportunity? Because I want to seize you. 💼",
+                "Are you a team effort? Because I want to contribute to our success. 🤝",
+                "Are you a corporate ladder? Because I want to climb to new heights with you. 🪜",
+                "Are you a project deadline? Because I want to meet you. ⏰",
+                "Are you a brainstorming session? Because you spark my creativity. 💡",
+                "Are you a corporate retreat? Because I want to escape with you. 🏖️",
+                "Are you a team-building exercise? Because I want to strengthen our bond. 🤝",
+                "Are you a performance review? Because I want to impress you. 📋",
+                "Are you a corporate email? Because I want to be in your inbox. 📧",
+                "Are you a project update? Because I want to keep you informed. 📈",
+                "Are you a business meeting? Because I want to discuss our future. 🗣️",
+                "Are you a networking opportunity? Because I want to connect with you. 🤝",
+                "Are you a corporate policy? Because I want to follow you. 📜",
+                "Are you a team project? Because I want to work together. 🛠️",
+                "Are you a deadline? Because I want to meet you. ⏳",
+                "Are you a business plan? Because I want to execute it with you. 📋",
+                "Are you a corporate event? Because I want to celebrate with you. 🎉",
+                "Are you a team goal? Because I want to achieve it with you. 🎯",
+                "Are you a project milestone? Because I want to celebrate our progress. 🏆",
+                "Are you a corporate strategy? Because I want to align with you. 📊",
+                "Are you a business opportunity? Because I want to seize you. 💼",
+                "Are you a team effort? Because I want to contribute to our success. 🤝"
+            ]
+        };
+
+        let currentCategory = 'corporate';
+        let currentLineIndex = 0;
+
+        function setCategory(category) {
+            currentCategory = category;
+            currentLineIndex = Math.floor(Math.random() * pickupLines[category].length);
+            document.getElementById('pickupLine').textContent = pickupLines[category][currentLineIndex];
+            document.getElementById('languageTag').textContent = category.toUpperCase();
+            
+            document.querySelectorAll('.category-buttons button').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === category) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function nextLine() {
+            currentLineIndex = (currentLineIndex + 1) % pickupLines[currentCategory].length;
+            const lineElement = document.getElementById('pickupLine');
+            lineElement.style.transform = 'scale(0.95)';
+            lineElement.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                lineElement.textContent = pickupLines[currentCategory][currentLineIndex];
+                lineElement.style.transform = 'scale(1.05)';
+                lineElement.style.opacity = '1';
+                
+                setTimeout(() => {
+                    lineElement.style.transform = 'scale(1)';
+                }, 200);
+            }, 150);
+        }
+        setCategory('corporate');
+    </script>
+</body>
+</html>
